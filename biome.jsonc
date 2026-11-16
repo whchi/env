@@ -1,6 +1,6 @@
 {
   // @see https://biomejs.dev/reference/configuration
-  "$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
   "files": {
     "includes": ["**", "!**/package.json"],
     "ignoreUnknown": true,
@@ -47,6 +47,14 @@
   },
   "linter": {
     "rules": {
+      "complexity": {
+        "useMaxParams": {
+          "level": "error",
+          "options": {
+            "max": 4
+          }
+        }
+      },
       "correctness": {
         "noNodejsModules": "off",
         "useImportExtensions": "off",
