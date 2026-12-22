@@ -11,8 +11,7 @@ infra/
 ├── db/postgres.yaml
 ├── redis/sentinel.yaml   # 1 master + 2 replica + 3 sentinel
 ├── smtp/mailpit.yaml
-├── storage/minio.yaml
-├── docker/               # Dockerfile(solc / sshd / systemd / web / php-fpm)
+└── storage/minio.yaml
 ```
 
 ## 啟動
@@ -52,4 +51,4 @@ networks:
 ## 注意
 
 - 資料目錄在各 compose 旁的 `data/`(`db/data`、`storage/data`、`redis/data`),已由 `infra/.gitignore` 排除。
-- `golang/`、`laravel/`、`nodejs/`、`python/fastapi/` 的 compose 也會綁 5432、6379、3306 等 port,與 infra 同時啟動會衝突。
+- 啟動其他專案前，請確認本機 port 未與上表的服務衝突。
